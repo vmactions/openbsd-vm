@@ -142,7 +142,7 @@ jobs:
     - name: Test in OpenBSD
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["rsync","scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'sshfs') }}
       id: test
-      uses: vmactions/openbsd-vm@8170757a1d39d9cdf24a17c5cd14a4de5f5d86d4
+      uses: vmactions/openbsd-vm@fdc219acf1ef8f3d0441ab9a26aa1c3f2377f576
       with:
         envs: 'DEBUG MYTOKEN MYTOKEN2'
         prepare: |
@@ -329,7 +329,7 @@ jobs:
     - name: Test in OpenBSD
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["rsync","scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'nfs') }}
       id: test
-      uses: vmactions/openbsd-vm@8170757a1d39d9cdf24a17c5cd14a4de5f5d86d4
+      uses: vmactions/openbsd-vm@fdc219acf1ef8f3d0441ab9a26aa1c3f2377f576
       with:
         envs: 'DEBUG MYTOKEN MYTOKEN2'
         prepare: |
@@ -579,7 +579,7 @@ jobs:
     - name: Test in OpenBSD
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["rsync","scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'scp') }}
       id: test
-      uses: vmactions/openbsd-vm@8170757a1d39d9cdf24a17c5cd14a4de5f5d86d4
+      uses: vmactions/openbsd-vm@fdc219acf1ef8f3d0441ab9a26aa1c3f2377f576
       with:
         envs: 'DEBUG MYTOKEN MYTOKEN2'
         prepare: |
@@ -713,7 +713,7 @@ jobs:
     - name: Test in OpenBSD
       if: ${{ contains('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["rsync","scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}', 'tar') }}
       id: test
-      uses: vmactions/openbsd-vm@8170757a1d39d9cdf24a17c5cd14a4de5f5d86d4
+      uses: vmactions/openbsd-vm@fdc219acf1ef8f3d0441ab9a26aa1c3f2377f576
       with:
         mem: 4096
         debug: true
@@ -780,7 +780,7 @@ jobs:
     - name: Test in OpenBSD
       if: ${{ contains('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["rsync","scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}', '9p') }}
       id: test
-      uses: vmactions/openbsd-vm@8170757a1d39d9cdf24a17c5cd14a4de5f5d86d4
+      uses: vmactions/openbsd-vm@fdc219acf1ef8f3d0441ab9a26aa1c3f2377f576
       with:
         mem: 4096
         debug: true
@@ -915,7 +915,7 @@ jobs:
     - name: Test in OpenBSD
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["rsync","scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'rsync') }}
       id: test
-      uses: vmactions/openbsd-vm@8170757a1d39d9cdf24a17c5cd14a4de5f5d86d4
+      uses: vmactions/openbsd-vm@fdc219acf1ef8f3d0441ab9a26aa1c3f2377f576
       with:
         envs: 'MYTOKEN MYTOKEN2'
         prepare: |
@@ -1026,7 +1026,7 @@ jobs:
         sparse-checkout-cone-mode: true
     - name: Test in OpenBSD
       id: test
-      uses: vmactions/openbsd-vm@8170757a1d39d9cdf24a17c5cd14a4de5f5d86d4
+      uses: vmactions/openbsd-vm@fdc219acf1ef8f3d0441ab9a26aa1c3f2377f576
       with:
         debug: true
         debug-on-error: ${{ vars.DEBUG_ON_ERROR }}
@@ -1115,7 +1115,7 @@ jobs:
         sparse-checkout-cone-mode: true
     - name: Test in OpenBSD
       id: test
-      uses: vmactions/openbsd-vm@8170757a1d39d9cdf24a17c5cd14a4de5f5d86d4
+      uses: vmactions/openbsd-vm@fdc219acf1ef8f3d0441ab9a26aa1c3f2377f576
       with:
         arch: ${{ matrix.arch }}
         debug: true
@@ -1163,7 +1163,7 @@ jobs:
     - name: Test in OpenBSD
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["rsync","scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')['x86_64'], 'rsync') }}
       id: test
-      uses: vmactions/openbsd-vm@8170757a1d39d9cdf24a17c5cd14a4de5f5d86d4
+      uses: vmactions/openbsd-vm@fdc219acf1ef8f3d0441ab9a26aa1c3f2377f576
       with:
         envs: 'MYTOKEN MYTOKEN2'
         prepare: |
@@ -1288,7 +1288,7 @@ jobs:
     - name: Test in OpenBSD
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["rsync","scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')['x86_64'], 'rsync') }}
       id: test
-      uses: vmactions/openbsd-vm@8170757a1d39d9cdf24a17c5cd14a4de5f5d86d4
+      uses: vmactions/openbsd-vm@fdc219acf1ef8f3d0441ab9a26aa1c3f2377f576
       with:
         mem: 4096
         debug: true
@@ -1352,7 +1352,7 @@ jobs:
     - name: Test in OpenBSD
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["rsync","scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')['x86_64'], 'rsync') }}
       id: test
-      uses: vmactions/openbsd-vm@8170757a1d39d9cdf24a17c5cd14a4de5f5d86d4
+      uses: vmactions/openbsd-vm@fdc219acf1ef8f3d0441ab9a26aa1c3f2377f576
       with:
         mem: 4096
         debug: true
@@ -1434,7 +1434,7 @@ jobs:
     - name: Test in OpenBSD
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["rsync","scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')['x86_64'], 'rsync') }}
       id: test
-      uses: vmactions/openbsd-vm@8170757a1d39d9cdf24a17c5cd14a4de5f5d86d4
+      uses: vmactions/openbsd-vm@fdc219acf1ef8f3d0441ab9a26aa1c3f2377f576
       with:
         mem: 4096
         debug: true
@@ -1497,7 +1497,7 @@ jobs:
     - name: Test in OpenBSD
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["rsync","scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')['x86_64'], 'rsync') }}
       id: test
-      uses: vmactions/openbsd-vm@8170757a1d39d9cdf24a17c5cd14a4de5f5d86d4
+      uses: vmactions/openbsd-vm@fdc219acf1ef8f3d0441ab9a26aa1c3f2377f576
       with:
         mem: 4096
         debug: true
@@ -1573,7 +1573,7 @@ jobs:
     - name: Test in OpenBSD
       id: testerr
       continue-on-error: true
-      uses: vmactions/openbsd-vm@8170757a1d39d9cdf24a17c5cd14a4de5f5d86d4
+      uses: vmactions/openbsd-vm@fdc219acf1ef8f3d0441ab9a26aa1c3f2377f576
       with:
         debug: true
         # A command that EXISTS and fails, rather than `false` or a made-up
@@ -1619,7 +1619,7 @@ jobs:
     - name: Test in OpenBSD
       id: testpass
       continue-on-error: true
-      uses: vmactions/openbsd-vm@8170757a1d39d9cdf24a17c5cd14a4de5f5d86d4
+      uses: vmactions/openbsd-vm@fdc219acf1ef8f3d0441ab9a26aa1c3f2377f576
       with:
         debug: true
         # No `true` and no double quotes: this body runs on every guest, and
