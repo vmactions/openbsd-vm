@@ -42,7 +42,7 @@ jobs:
       matrix:
         release: [ "7.7", "7.8", "7.9", "8.0"
  ]
-        arch: [ "aarch64", "", "riscv64", "powerpc64", "sparc64", "ppc64le", "s390x", "i386", "loongarch64", "armv7"]
+        arch: [ "aarch64", "", "riscv64", "powerpc64", "sparc64", "ppc64le", "s390x", "i386", "loongarch64", "armv7", "powerpc", "alpha"]
         runs: [ "ubuntu-26.04", "ubuntu-26.04-arm"]
         exclude:
           - runs: "ubuntu-26.04-arm"
@@ -63,6 +63,10 @@ jobs:
             arch: "loongarch64"
           - runs: "ubuntu-26.04-arm"
             arch: "armv7"
+          - runs: "ubuntu-26.04-arm"
+            arch: "powerpc"
+          - runs: "ubuntu-26.04-arm"
+            arch: "alpha"
           # aarch64 on the x86 runner (TCG) is booted by the rsync matrix;
           # the sync transport itself does not depend on TCG vs KVM, so
           # these legs only repeat what the ubuntu-26.04-arm legs test.
@@ -142,7 +146,7 @@ jobs:
     - name: Test in OpenBSD
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["rsync","scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'sshfs') }}
       id: test
-      uses: vmactions/openbsd-vm@17297ff56237e5df33985229a948c092df3d988c
+      uses: vmactions/openbsd-vm@e134fcc94e49365caeaf8934e490b79381d4b1b4
       with:
         envs: 'DEBUG MYTOKEN MYTOKEN2'
         prepare: |
@@ -237,7 +241,7 @@ jobs:
       matrix:
         release: [ "7.7", "7.8", "7.9", "8.0"
  ]
-        arch: [ "aarch64", "", "riscv64", "powerpc64", "sparc64", "ppc64le", "s390x", "i386", "loongarch64", "armv7"]
+        arch: [ "aarch64", "", "riscv64", "powerpc64", "sparc64", "ppc64le", "s390x", "i386", "loongarch64", "armv7", "powerpc", "alpha"]
         runs: [ "ubuntu-26.04", "ubuntu-26.04-arm"]
         exclude:
           - runs: "ubuntu-26.04-arm"
@@ -258,6 +262,10 @@ jobs:
             arch: "loongarch64"
           - runs: "ubuntu-26.04-arm"
             arch: "armv7"
+          - runs: "ubuntu-26.04-arm"
+            arch: "powerpc"
+          - runs: "ubuntu-26.04-arm"
+            arch: "alpha"
           # aarch64 on the x86 runner (TCG) is booted by the rsync matrix;
           # the sync transport itself does not depend on TCG vs KVM, so
           # these legs only repeat what the ubuntu-26.04-arm legs test.
@@ -329,7 +337,7 @@ jobs:
     - name: Test in OpenBSD
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["rsync","scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'nfs') }}
       id: test
-      uses: vmactions/openbsd-vm@17297ff56237e5df33985229a948c092df3d988c
+      uses: vmactions/openbsd-vm@e134fcc94e49365caeaf8934e490b79381d4b1b4
       with:
         envs: 'DEBUG MYTOKEN MYTOKEN2'
         prepare: |
@@ -480,7 +488,7 @@ jobs:
       matrix:
         release: [ "7.7", "7.8", "7.9", "8.0"
  ]
-        arch: [ "aarch64", "", "riscv64", "powerpc64", "sparc64", "ppc64le", "s390x", "i386", "loongarch64", "armv7"]
+        arch: [ "aarch64", "", "riscv64", "powerpc64", "sparc64", "ppc64le", "s390x", "i386", "loongarch64", "armv7", "powerpc", "alpha"]
         runs: [ "ubuntu-26.04", "ubuntu-26.04-arm"]
         exclude:
           - runs: "ubuntu-26.04-arm"
@@ -501,6 +509,10 @@ jobs:
             arch: "loongarch64"
           - runs: "ubuntu-26.04-arm"
             arch: "armv7"
+          - runs: "ubuntu-26.04-arm"
+            arch: "powerpc"
+          - runs: "ubuntu-26.04-arm"
+            arch: "alpha"
           # aarch64 on the x86 runner (TCG) is booted by the rsync matrix;
           # the sync transport itself does not depend on TCG vs KVM, so
           # these legs only repeat what the ubuntu-26.04-arm legs test.
@@ -579,7 +591,7 @@ jobs:
     - name: Test in OpenBSD
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["rsync","scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'scp') }}
       id: test
-      uses: vmactions/openbsd-vm@17297ff56237e5df33985229a948c092df3d988c
+      uses: vmactions/openbsd-vm@e134fcc94e49365caeaf8934e490b79381d4b1b4
       with:
         envs: 'DEBUG MYTOKEN MYTOKEN2'
         prepare: |
@@ -713,7 +725,7 @@ jobs:
     - name: Test in OpenBSD
       if: ${{ contains('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["rsync","scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}', 'tar') }}
       id: test
-      uses: vmactions/openbsd-vm@17297ff56237e5df33985229a948c092df3d988c
+      uses: vmactions/openbsd-vm@e134fcc94e49365caeaf8934e490b79381d4b1b4
       with:
         mem: 4096
         debug: true
@@ -780,7 +792,7 @@ jobs:
     - name: Test in OpenBSD
       if: ${{ contains('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["rsync","scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}', '9p') }}
       id: test
-      uses: vmactions/openbsd-vm@17297ff56237e5df33985229a948c092df3d988c
+      uses: vmactions/openbsd-vm@e134fcc94e49365caeaf8934e490b79381d4b1b4
       with:
         mem: 4096
         debug: true
@@ -828,7 +840,7 @@ jobs:
       matrix:
         release: [ "7.7", "7.8", "7.9", "8.0"
  ]
-        arch: [ "aarch64", "", "riscv64", "powerpc64", "sparc64", "ppc64le", "s390x", "i386", "loongarch64", "armv7"]
+        arch: [ "aarch64", "", "riscv64", "powerpc64", "sparc64", "ppc64le", "s390x", "i386", "loongarch64", "armv7", "powerpc", "alpha"]
         runs: [ "ubuntu-26.04", "ubuntu-26.04-arm"]
         exclude:
           - runs: "ubuntu-26.04-arm"
@@ -849,6 +861,10 @@ jobs:
             arch: "loongarch64"
           - runs: "ubuntu-26.04-arm"
             arch: "armv7"
+          - runs: "ubuntu-26.04-arm"
+            arch: "powerpc"
+          - runs: "ubuntu-26.04-arm"
+            arch: "alpha"
           - release: "7.7"
             arch: powerpc64
           - release: "7.7"
@@ -915,7 +931,7 @@ jobs:
     - name: Test in OpenBSD
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["rsync","scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'rsync') }}
       id: test
-      uses: vmactions/openbsd-vm@17297ff56237e5df33985229a948c092df3d988c
+      uses: vmactions/openbsd-vm@e134fcc94e49365caeaf8934e490b79381d4b1b4
       with:
         envs: 'MYTOKEN MYTOKEN2'
         prepare: |
@@ -1026,7 +1042,7 @@ jobs:
         sparse-checkout-cone-mode: true
     - name: Test in OpenBSD
       id: test
-      uses: vmactions/openbsd-vm@17297ff56237e5df33985229a948c092df3d988c
+      uses: vmactions/openbsd-vm@e134fcc94e49365caeaf8934e490b79381d4b1b4
       with:
         debug: true
         debug-on-error: ${{ vars.DEBUG_ON_ERROR }}
@@ -1108,7 +1124,7 @@ jobs:
         echo "LOOKUP=$lookup" >>"$GITHUB_ENV"
     - name: Test in OpenBSD
       continue-on-error: true
-      uses: vmactions/openbsd-vm@17297ff56237e5df33985229a948c092df3d988c
+      uses: vmactions/openbsd-vm@e134fcc94e49365caeaf8934e490b79381d4b1b4
       with:
         debug: true
         dns-server: ${{ env.DNS_SERVER }}
@@ -1164,7 +1180,7 @@ jobs:
       run: |
         set -e
         . conf/default.release.conf
-        ARCHES="aarch64 riscv64 powerpc64 sparc64 ppc64le s390x i386 loongarch64 armv7"
+        ARCHES="aarch64 riscv64 powerpc64 sparc64 ppc64le s390x i386 loongarch64 armv7 powerpc alpha"
         list=""
         [ -e "conf/${DEFAULT_RELEASE}.conf" ] && list='"x86_64"'
         for a in $ARCHES; do
@@ -1200,7 +1216,7 @@ jobs:
         sparse-checkout-cone-mode: true
     - name: Test in OpenBSD
       id: test
-      uses: vmactions/openbsd-vm@17297ff56237e5df33985229a948c092df3d988c
+      uses: vmactions/openbsd-vm@e134fcc94e49365caeaf8934e490b79381d4b1b4
       with:
         arch: ${{ matrix.arch }}
         debug: true
@@ -1248,7 +1264,7 @@ jobs:
     - name: Test in OpenBSD
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["rsync","scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')['x86_64'], 'rsync') }}
       id: test
-      uses: vmactions/openbsd-vm@17297ff56237e5df33985229a948c092df3d988c
+      uses: vmactions/openbsd-vm@e134fcc94e49365caeaf8934e490b79381d4b1b4
       with:
         envs: 'MYTOKEN MYTOKEN2'
         prepare: |
@@ -1373,7 +1389,7 @@ jobs:
     - name: Test in OpenBSD
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["rsync","scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')['x86_64'], 'rsync') }}
       id: test
-      uses: vmactions/openbsd-vm@17297ff56237e5df33985229a948c092df3d988c
+      uses: vmactions/openbsd-vm@e134fcc94e49365caeaf8934e490b79381d4b1b4
       with:
         mem: 4096
         debug: true
@@ -1437,7 +1453,7 @@ jobs:
     - name: Test in OpenBSD
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["rsync","scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')['x86_64'], 'rsync') }}
       id: test
-      uses: vmactions/openbsd-vm@17297ff56237e5df33985229a948c092df3d988c
+      uses: vmactions/openbsd-vm@e134fcc94e49365caeaf8934e490b79381d4b1b4
       with:
         mem: 4096
         debug: true
@@ -1519,7 +1535,7 @@ jobs:
     - name: Test in OpenBSD
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["rsync","scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')['x86_64'], 'rsync') }}
       id: test
-      uses: vmactions/openbsd-vm@17297ff56237e5df33985229a948c092df3d988c
+      uses: vmactions/openbsd-vm@e134fcc94e49365caeaf8934e490b79381d4b1b4
       with:
         mem: 4096
         debug: true
@@ -1582,7 +1598,7 @@ jobs:
     - name: Test in OpenBSD
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","sshfs","nfs","tar"],"aarch64":["rsync","scp","sshfs","nfs","tar"],"riscv64":["rsync","scp","sshfs","nfs","tar"],"powerpc64":[],"sparc64":["rsync","scp","sshfs","nfs","tar"],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')['x86_64'], 'rsync') }}
       id: test
-      uses: vmactions/openbsd-vm@17297ff56237e5df33985229a948c092df3d988c
+      uses: vmactions/openbsd-vm@e134fcc94e49365caeaf8934e490b79381d4b1b4
       with:
         mem: 4096
         debug: true
@@ -1658,7 +1674,7 @@ jobs:
     - name: Test in OpenBSD
       id: testerr
       continue-on-error: true
-      uses: vmactions/openbsd-vm@17297ff56237e5df33985229a948c092df3d988c
+      uses: vmactions/openbsd-vm@e134fcc94e49365caeaf8934e490b79381d4b1b4
       with:
         debug: true
         # A command that EXISTS and fails, rather than `false` or a made-up
@@ -1704,7 +1720,7 @@ jobs:
     - name: Test in OpenBSD
       id: testpass
       continue-on-error: true
-      uses: vmactions/openbsd-vm@17297ff56237e5df33985229a948c092df3d988c
+      uses: vmactions/openbsd-vm@e134fcc94e49365caeaf8934e490b79381d4b1b4
       with:
         debug: true
         # No `true` and no double quotes: this body runs on every guest, and
